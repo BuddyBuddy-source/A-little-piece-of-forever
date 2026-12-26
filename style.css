@@ -1,0 +1,986 @@
+    
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background: #f8f4ed;
+    color: #403932;
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   2. HEADER & NAVIGATION
+========================================= */
+
+header {
+    height: 74px;
+    padding: 0 7vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: #f8f4edf2;
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid #e8dece;
+}
+
+.logo {
+    font: italic 18px 'Playfair Display';
+    color: #55483d;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #817466;
+
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #b18b58;
+}
+
+#menuBtn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   3. HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 680px;
+    padding: 75px 10vw 95px;
+
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+
+    gap: 7vw;
+    align-items: center;
+
+    position: relative;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #ad8958;
+    font-weight: bold;
+
+    margin-bottom: 22px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(48px, 6vw, 82px);
+    line-height: 1.04;
+    letter-spacing: -2px;
+
+    margin-bottom: 22px;
+}
+
+h1 em,
+h2 em {
+    color: #a78270;
+}
+
+.sub {
+    max-width: 410px;
+
+    color: #887d70;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.names {
+    font: 20px 'Playfair Display';
+
+    margin-top: 30px;
+    letter-spacing: 1px;
+}
+
+.names i {
+    color: #b18b58;
+}
+
+.date {
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #887d70;
+
+    margin: 12px 0 28px;
+}
+
+.btn {
+    display: inline-block;
+
+    background: #403932;
+    color: white;
+
+    padding: 15px 22px;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #a78270;
+}
+
+
+/* =========================================
+   4. HERO IMAGE
+========================================= */
+
+.cover-wrap {
+    height: 500px;
+
+    position: relative;
+
+    border: 11px solid white;
+
+    box-shadow: 0 20px 55px #6c59401c;
+
+    transform: rotate(2deg);
+
+    background: #e9dfd1;
+}
+
+.cover {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.placeholder {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    background: linear-gradient(
+        140deg,
+        #e9dfd1,
+        #f4ece2
+    );
+
+    color: #8c7967;
+    text-align: center;
+
+    padding: 15px;
+}
+
+.placeholder b {
+    font: 18px 'Playfair Display';
+}
+
+.placeholder small {
+    font-size: 10px;
+    color: #9d8b78;
+}
+
+.stamp {
+    position: absolute;
+
+    right: -35px;
+    bottom: 35px;
+
+    width: 100px;
+    height: 100px;
+
+    border: 1px solid #c9ad87;
+    border-radius: 50%;
+
+    background: #f8f4ed;
+
+    display: grid;
+    place-content: center;
+
+    text-align: center;
+
+    color: #98744d;
+
+    font: italic 14px 'Playfair Display';
+
+    transform: rotate(8deg);
+}
+
+.scroll {
+    position: absolute;
+
+    bottom: 30px;
+    left: 10vw;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+
+    color: #887d70;
+}
+
+
+/* =========================================
+   5. COMMON SECTIONS
+========================================= */
+
+.section {
+    padding: 110px 10vw;
+}
+
+h2 {
+    font-size: clamp(40px, 4.5vw, 60px);
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+
+/* =========================================
+   6. STORY SECTION
+========================================= */
+
+.story {
+    background: #efe8dd;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10vw;
+    align-items: center;
+}
+
+.quote {
+    font: 90px 'Playfair Display';
+    color: #c6a77e;
+    line-height: 0.6;
+}
+
+.story-text p {
+    font: italic 20px/1.8 'Playfair Display';
+    color: #6e6256;
+}
+
+.story-text small {
+    color: #ad8958;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   7. GALLERY HEADING
+========================================= */
+
+.heading {
+    text-align: center;
+}
+
+.heading > p:last-child {
+    color: #887d70;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   8. PROFESSIONAL WEDDING COLLAGE
+========================================= */
+
+.gallery {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 65px auto 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    grid-template-rows: repeat(5, 180px);
+
+    gap: 14px;
+}
+
+
+/* Common photo styling */
+
+.photo {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    border: none;
+
+    overflow: hidden;
+
+    background: #e9dfd1;
+
+    cursor: zoom-in;
+}
+
+.photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.8s ease;
+}
+
+.photo:hover img {
+    transform: scale(1.08);
+}
+
+
+/* Subtle image overlay */
+
+.photo::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(35, 25, 20, 0.15),
+        transparent 50%
+    );
+
+    opacity: 0;
+
+    transition: opacity 0.5s;
+
+    pointer-events: none;
+}
+
+.photo:hover::after {
+    opacity: 1;
+}
+
+
+/* =========================================
+   9. COLLAGE IMAGE POSITIONS
+========================================= */
+
+/* Image 1 - Large featured photograph */
+
+.photo:nth-child(1) {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+}
+
+
+/* Image 2 - Small portrait */
+
+.photo:nth-child(2) {
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+}
+
+
+/* Image 3 - Tall portrait */
+
+.photo:nth-child(3) {
+    grid-column: 4 / 5;
+    grid-row: 1 / 3;
+}
+
+
+/* Image 4 - Landscape */
+
+.photo:nth-child(4) {
+    grid-column: 3 / 4;
+    grid-row: 2 / 3;
+}
+
+
+/* Image 5 - Tall portrait */
+
+.photo:nth-child(5) {
+    grid-column: 1 / 2;
+    grid-row: 3 / 5;
+}
+
+
+/* Image 6 - Small portrait */
+
+.photo:nth-child(6) {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+}
+
+
+/* Image 7 - Large landscape */
+
+.photo:nth-child(7) {
+    grid-column: 3 / 5;
+    grid-row: 3 / 5;
+}
+
+
+/* Image 8 - Small portrait */
+
+.photo:nth-child(8) {
+    grid-column: 2 / 3;
+    grid-row: 4 / 5;
+}
+
+
+/* Image 9 - Wide cinematic image */
+
+.photo:nth-child(9) {
+    grid-column: 1 / 5;
+    grid-row: 5 / 6;
+}
+
+
+/* Gallery helper text */
+
+.hint {
+    text-align: center;
+
+    font-size: 10px;
+    color: #9a8e80;
+
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   10. CELEBRATION SECTION
+========================================= */
+
+.celebration {
+    background: #eee7dc;
+}
+
+.moments {
+    max-width: 790px;
+
+    margin: 55px auto 0;
+}
+
+.moments article {
+    display: grid;
+
+    grid-template-columns: 55px 1fr 35px;
+
+    gap: 20px;
+    align-items: center;
+
+    padding: 25px 0;
+
+    border-top: 1px solid #d9cdbd;
+}
+
+.moments article:last-child {
+    border-bottom: 1px solid #d9cdbd;
+}
+
+.moments article > b {
+    font: italic 20px 'Playfair Display';
+    color: #b18b58;
+}
+
+.moments h3 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.moments p {
+    font-size: 12px;
+
+    color: #887d70;
+    line-height: 1.8;
+}
+
+.moments article > span {
+    font-size: 24px;
+    color: #b18b58;
+}
+
+
+/* =========================================
+   11. INDIA TO UK SECTION
+========================================= */
+
+.uk {
+    text-align: center;
+
+    background: #a98b72;
+    color: white;
+}
+
+.uk .eyebrow {
+    color: #f0ddc2;
+}
+
+.uk h2 {
+    color: white;
+}
+
+.uk h2 em {
+    color: #f1ddc3;
+}
+
+.uk > p:not(.eyebrow) {
+    max-width: 590px;
+
+    margin: 25px auto;
+
+    font: italic 17px/1.9 'Playfair Display';
+
+    color: #f7eee5;
+}
+
+.uk div {
+    color: #f3ddc5;
+    font-size: 20px;
+}
+
+
+/* =========================================
+   12. PERSONAL LETTER
+========================================= */
+
+.letter-section {
+    background: #f4eee5;
+}
+
+.letter {
+    max-width: 720px;
+
+    margin: auto;
+    padding: 60px 70px;
+
+    background: #fbf8f2;
+
+    border: 1px solid #e5d9c8;
+
+    box-shadow: 0 20px 55px #6c59400d;
+
+    text-align: center;
+}
+
+.flower {
+    font-size: 35px;
+    color: #bd9a70;
+
+    margin: 20px;
+}
+
+.letter h2 {
+    font-size: 48px;
+}
+
+.letter > p:not(.eyebrow) {
+    font: italic 15px/2 'Playfair Display';
+
+    color: #76695c;
+
+    text-align: left;
+
+    margin: 30px auto;
+
+    max-width: 520px;
+}
+
+.letter strong {
+    font: italic 18px 'Playfair Display';
+    color: #a27c56;
+}
+
+
+/* =========================================
+   13. FOOTER
+========================================= */
+
+footer {
+    padding: 28px 8vw;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    color: #887d70;
+    font-size: 10px;
+}
+
+footer b {
+    color: #b18b58;
+    font-size: 20px;
+}
+
+footer a {
+    color: #a17f5c;
+}
+
+
+/* =========================================
+   14. SCROLL ANIMATIONS
+========================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(22px);
+
+    transition: all 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   15. FULLSCREEN PHOTO VIEWER
+========================================= */
+
+.lightbox {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: #1c1815f2;
+
+    z-index: 200;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    padding: 50px;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90vw;
+    max-height: 78vh;
+
+    object-fit: contain;
+}
+
+.lightbox button {
+    position: absolute;
+
+    background: none;
+    border: none;
+
+    color: white;
+    font-size: 48px;
+
+    cursor: pointer;
+}
+
+.lightbox #close {
+    right: 25px;
+    top: 15px;
+}
+
+.lightbox #prev {
+    left: 20px;
+}
+
+.lightbox #next {
+    right: 20px;
+}
+
+.lightbox p {
+    color: white;
+    font: italic 14px 'Playfair Display';
+}
+
+
+/* =========================================
+   16. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 800px) {
+
+    header {
+        padding: 0 6vw;
+    }
+
+    #menuBtn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+
+        position: absolute;
+
+        top: 74px;
+        left: 0;
+        right: 0;
+
+        background: #f8f4ed;
+
+        padding: 20px 7vw;
+
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+
+        padding: 60px 8vw 85px;
+
+        text-align: center;
+    }
+
+    .sub {
+        margin: auto;
+    }
+
+    .cover-wrap {
+        width: min(85%, 420px);
+
+        margin: auto;
+
+        height: 420px;
+    }
+
+    .scroll {
+        left: 8vw;
+    }
+
+    .section {
+        padding: 80px 8vw;
+    }
+
+    .story {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+
+    /* Tablet collage */
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        grid-template-rows: repeat(6, 190px);
+
+        gap: 12px;
+    }
+
+    .photo:nth-child(1) {
+        grid-column: 1 / 3;
+        grid-row: 1 / 3;
+    }
+
+    .photo:nth-child(2) {
+        grid-column: 1 / 2;
+        grid-row: 3 / 4;
+    }
+
+    .photo:nth-child(3) {
+        grid-column: 2 / 3;
+        grid-row: 3 / 5;
+    }
+
+    .photo:nth-child(4) {
+        grid-column: 1 / 2;
+        grid-row: 4 / 5;
+    }
+
+    .photo:nth-child(5) {
+        grid-column: 1 / 2;
+        grid-row: 5 / 7;
+    }
+
+    .photo:nth-child(6) {
+        grid-column: 2 / 3;
+        grid-row: 5 / 6;
+    }
+
+    .photo:nth-child(7) {
+        grid-column: 2 / 3;
+        grid-row: 6 / 8;
+    }
+
+    .photo:nth-child(8) {
+        grid-column: 1 / 2;
+        grid-row: 7 / 8;
+    }
+
+    .photo:nth-child(9) {
+        grid-column: 1 / 3;
+        grid-row: 8 / 9;
+    }
+
+    .letter {
+        padding: 45px 25px;
+    }
+}
+
+
+/* =========================================
+   17. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 480px) {
+
+    .cover-wrap {
+        height: 360px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        grid-template-rows: repeat(9, 120px);
+
+        gap: 9px;
+    }
+
+    .photo:nth-child(1) {
+        grid-column: 1 / 3;
+        grid-row: 1 / 3;
+    }
+
+    .photo:nth-child(2) {
+        grid-column: 1 / 2;
+        grid-row: 3 / 4;
+    }
+
+    .photo:nth-child(3) {
+        grid-column: 2 / 3;
+        grid-row: 3 / 5;
+    }
+
+    .photo:nth-child(4) {
+        grid-column: 1 / 2;
+        grid-row: 4 / 5;
+    }
+
+    .photo:nth-child(5) {
+        grid-column: 1 / 2;
+        grid-row: 5 / 7;
+    }
+
+    .photo:nth-child(6) {
+        grid-column: 2 / 3;
+        grid-row: 5 / 6;
+    }
+
+    .photo:nth-child(7) {
+        grid-column: 2 / 3;
+        grid-row: 6 / 8;
+    }
+
+    .photo:nth-child(8) {
+        grid-column: 1 / 2;
+        grid-row: 7 / 8;
+    }
+
+    .photo:nth-child(9) {
+        grid-column: 1 / 3;
+        grid-row: 8 / 10;
+    }
+
+    .letter h2 {
+        font-size: 38px;
+    }
+
+    .letter > p:not(.eyebrow) {
+        font-size: 14px;
+    }
+
+    .moments article {
+        grid-template-columns: 35px 1fr 25px;
+        gap: 12px;
+    }
+
+    .moments h3 {
+        font-size: 21px;
+    }
+
+    footer {
+        gap: 12px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+
+/* =========================================
+   18. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
